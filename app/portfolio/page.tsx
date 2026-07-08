@@ -23,12 +23,15 @@ export default function PortfolioPage() {
       <Breadcrumbs items={[{ label: "Portfolio", href: "/portfolio" }]} />
 
       <section className={styles.hero}>
-        <h1 className={styles.title}>Our Portfolio</h1>
-        <p className={styles.description}>
-          Explore our work — from custom signage and retail displays to vehicle
-          wraps and office graphics. Each project showcases our commitment to
-          quality and attention to detail.
-        </p>
+        <div className={styles.heroInner}>
+          <span className={styles.specLabel}>03 / Portfolio</span>
+          <h1 className={styles.title}>Our Portfolio</h1>
+          <p className={styles.description}>
+            Explore our work — from custom signage and retail displays to vehicle
+            wraps and office graphics. Each project showcases our commitment to
+            quality and attention to detail.
+          </p>
+        </div>
       </section>
 
       <section className={styles.grid}>

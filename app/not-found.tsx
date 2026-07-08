@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <div className={styles.container}>
+      <span className={styles.eyebrow}>Error 404</span>
       <h1 className={styles.title}>404</h1>
       <h2 className={styles.subtitle}>Page Not Found</h2>
       <p className={styles.text}>

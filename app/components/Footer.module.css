@@ -2,45 +2,81 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  text-align: center;
-  font-size: 0.85rem;
+  background: var(--ink-950);
+  border-top: 1px solid var(--ink-700);
   margin-top: 3rem;
 }
 
 .mainFooter {
-  background-color: var(--gray-600);
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 56px 48px;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: flex-start;
-  color: white;
+  gap: 48px;
+  color: var(--n-300);
   line-height: 1.8;
-  padding: 2rem 1rem;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  color: var(--teal-300);
 }
 
 .address {
   font-style: normal;
+  color: var(--n-300);
+}
+
+.address strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .link {
-  color: white;
+  color: var(--n-300);
   transition: color 0.2s;
 }
 
 .link:hover {
-  color: var(--primary-light);
+  color: var(--paper);
 }
 
 .copy {
-  background-color: var(--gray-200);
-  padding: 1.5rem;
-  color: var(--gray-700);
+  border-top: 1px solid var(--ink-700);
 }
 
-@media (max-width: 600px) {
+.copyInner {
+  max-width: var(--max-width);
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 48px;
+  color: var(--n-500);
+}
+
+@media (max-width: 720px) {
   .mainFooter {
+    padding: 40px 24px;
     flex-direction: column;
-    gap: 1.5rem;
-    align-items: center;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .copyInner {
+    padding: 20px 24px;
   }
 }

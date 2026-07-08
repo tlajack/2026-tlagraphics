@@ -1,11 +1,25 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Ancizar_Sans, IBM_Plex_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
 import { getLocalBusinessSchema } from "./lib/structured-data";
 import { BASE_URL, SITE_NAME, DEFAULT_DESCRIPTION } from "./lib/metadata";
 import "./globals.css";
+
+const ancizar = Ancizar_Sans({
+  subsets: ["latin"],
+  variable: "--font-ancizar",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -38,17 +52,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${ancizar.variable} ${plexMono.variable}`}>
       <head>
-        <meta name="theme-color" content="#00a19b" />
+        <meta name="theme-color" content="#0c1516" />
       </head>
-      <body className="pagemax">
+      <body>
         <JsonLd data={getLocalBusinessSchema()} />
-        <div style={{ backgroundColor: "white" }}>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-VBWE8K4EVR"
           strategy="lazyOnload"

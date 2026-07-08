@@ -22,11 +22,14 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
 
       <section className={styles.hero}>
-        <h1 className={styles.title}>Start a Project</h1>
-        <p className={styles.description}>
-          Tell us what you&apos;re working on. The more detail you share, the
-          faster we can come back with a clear plan and quote.
-        </p>
+        <div className={styles.heroInner}>
+          <span className={styles.specLabel}>06 / Contact</span>
+          <h1 className={styles.title}>Start a Project</h1>
+          <p className={styles.description}>
+            Tell us what you&apos;re working on. The more detail you share, the
+            faster we can come back with a clear plan and quote.
+          </p>
+        </div>
       </section>
 
       <section className={styles.formSection}>
@@ -34,7 +37,8 @@ export default function ContactPage() {
       </section>
 
       <section className={styles.secondary}>
-        <p>For immediate attention contact Mark directly.</p>
+        <span className={styles.secondaryLabel}>Direct Contact</span>
+        <p className={styles.secondaryText}>For immediate attention contact Mark directly.</p>
         <div className={styles.secondaryLinks}>
           <a href="mailto:info@tlagraphics.ca" className={styles.link}>
             info@tlagraphics.ca

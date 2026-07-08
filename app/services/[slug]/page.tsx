@@ -58,8 +58,11 @@ export default async function ServicePage({ params }: PageProps) {
       />
 
       <section className={styles.hero}>
-        <h1 className={styles.title}>{service.title}</h1>
-        <p className={styles.heroDescription}>{service.description}</p>
+        <div className={styles.heroInner}>
+          <span className={styles.specLabel}>02 / Services</span>
+          <h1 className={styles.title}>{service.title}</h1>
+          <p className={styles.heroDescription}>{service.description}</p>
+        </div>
       </section>
 
       <section className={styles.subServices}>
@@ -86,20 +89,22 @@ export default async function ServicePage({ params }: PageProps) {
       </section>
 
       <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>
-          Interested in {service.title}?
-        </h2>
-        <p className={styles.ctaText}>
-          Let&apos;s discuss how TLA Graphics can bring your project to life
-          with our {service.title.toLowerCase()} expertise.
-        </p>
-        <div className={styles.ctaLinks}>
-          <Link href="/contact" className={styles.ctaButton}>
-            Get a Quote
-          </Link>
-          <Link href="/portfolio" className={styles.ctaButtonSecondary}>
-            View Portfolio
-          </Link>
+        <div className={styles.ctaInner}>
+          <h2 className={styles.ctaTitle}>
+            Interested in {service.title}?
+          </h2>
+          <p className={styles.ctaText}>
+            Let&apos;s discuss how TLA Graphics can bring your project to life
+            with our {service.title.toLowerCase()} expertise.
+          </p>
+          <div className={styles.ctaLinks}>
+            <Link href="/contact" className={styles.ctaButton}>
+              Get a Quote
+            </Link>
+            <Link href="/portfolio" className={styles.ctaButtonSecondary}>
+              View Portfolio
+            </Link>
+          </div>
         </div>
       </section>
     </>

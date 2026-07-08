@@ -1,88 +1,135 @@
+/* ============================================================
+   Case Study Detail Page — TLA Graphics brand v1.0
+   ============================================================ */
+
+/* ---- Article wrapper ---- */
 .article {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: 96px 48px 104px;
+  border-top: 1px solid var(--n-300);
 }
 
+/* ---- Header ---- */
 .header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--gray-200);
+  margin-bottom: 56px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--n-300);
 }
 
 .industry {
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--primary);
-  margin-bottom: 0.5rem;
+  color: var(--teal-700);
+  display: block;
+  margin-bottom: 16px;
 }
 
 .title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: var(--primary-dark);
-  margin-bottom: 0.75rem;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink-950);
+  margin-bottom: 16px;
 }
 
 .client {
-  font-size: 0.95rem;
-  color: var(--gray-500);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--n-500);
 }
 
+/* ---- Body copy ---- */
 .body {
   max-width: 70ch;
-  font-size: 1.05rem;
-  color: var(--gray-700);
+  font-size: 17px;
+  color: var(--ink-700);
   line-height: 1.75;
 }
 
 .body p {
-  margin-bottom: 1.25rem;
+  margin-bottom: 24px;
 }
 
 .body p:last-child {
   margin-bottom: 0;
   font-weight: 500;
-  color: var(--gray-800);
+  color: var(--ink-900);
 }
 
+/* ---- CTA band ---- */
 .ctaSection {
-  text-align: center;
-  padding: 3rem 1rem;
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-  color: white;
+  background: var(--ink-950);
+  border-top: 1px solid var(--ink-700);
+  padding: 96px 0;
+}
+
+.ctaInner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: 48px;
 }
 
 .ctaTitle {
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  margin-bottom: 16px;
 }
 
 .ctaText {
-  margin-bottom: 1.5rem;
-  opacity: 0.95;
+  font-size: 17px;
+  color: var(--n-500);
+  margin-bottom: 40px;
+  line-height: 1.7;
+  max-width: 52ch;
 }
 
 .ctaButton {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  background: var(--secondary);
-  color: var(--gray-900);
-  font-weight: 700;
-  border-radius: 8px;
-  transition: background 0.2s;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 28px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  background: var(--signal);
+  color: var(--ink-950);
 }
 
 .ctaButton:hover {
-  background: var(--secondary-light);
+  background: var(--teal-300);
 }
 
-@media (max-width: 768px) {
-  .title {
-    font-size: 1.6rem;
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .article,
+  .ctaInner {
+    padding-inline: 24px;
+  }
+
+  .article {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .ctaSection {
+    padding: 64px 0;
   }
 }

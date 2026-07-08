@@ -1,119 +1,192 @@
-.intro {
-  text-align: center;
-  padding: 3rem 1rem 2rem;
-  max-width: var(--max-width);
-  margin: 0 auto;
+/* ============================================================
+   Homepage — brand system v1.0
+   Section heads: two-digit mono index + display heading + hairline.
+   Grounds alternate paper / ink-950 for rhythm.
+   ============================================================ */
+
+/* Shared section head */
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--n-300);
+  margin-bottom: 48px;
 }
 
-.headline {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--primary-dark);
-  margin-bottom: 1rem;
-  line-height: 1.2;
-}
-
-.subheadline {
-  font-size: 1.1rem;
-  color: var(--gray-600);
-  max-width: 65ch;
-  margin: 0 auto;
-  line-height: 1.7;
-}
-
-.services {
-  padding: 2rem 1rem 3rem;
-  max-width: var(--max-width);
-  margin: 0 auto;
+.sectionHeadDark {
+  border-bottom-color: var(--ink-700);
 }
 
 .sectionTitle {
-  font-size: 1.75rem;
+  font-family: var(--font-display);
   font-weight: 700;
-  color: var(--gray-800);
-  text-align: center;
-  margin-bottom: 2rem;
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: inherit;
+}
+
+.sectionIndex {
+  color: var(--teal-700);
+}
+
+.sectionIndexDark {
+  color: var(--teal-300);
+}
+
+/* ---- 01 / Studio intro — paper ground ---- */
+.intro {
+  background: var(--paper);
+  padding: 96px 0 88px;
+}
+
+.lede {
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 62ch;
+  color: var(--ink-700);
+}
+
+/* ---- 02 / Services — ink ground ---- */
+.services {
+  background: var(--ink-950);
+  color: var(--paper);
+  padding: 96px 0;
 }
 
 .serviceGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: 24px;
 }
 
 .ctaWrapper {
-  text-align: center;
-  margin-top: 2rem;
+  margin-top: 48px;
 }
 
-.cta {
-  text-align: center;
-  padding: 3rem 1rem;
-  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-  color: white;
+/* ---- 03 / Start a project — blade banner ----
+   The page's single 60° blade device (brand section 05).
+   Slant geometry: horizontal run = height × 0.577.
+   Banner height 416px → run 240px. */
+.ctaSection {
+  background: var(--paper);
+  padding: 96px 0 112px;
+}
+
+.bladeBanner {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 416px;
+  background: var(--ink-900);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.bladeImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blade {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 92%);
+  background: linear-gradient(
+    150deg,
+    rgba(12, 21, 22, 0.94) 60%,
+    rgba(7, 59, 57, 0.9)
+  );
+  clip-path: polygon(0 0, 100% 0, calc(100% - 240px) 100%, 0 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 288px 56px 48px;
+}
+
+.bladeSpec {
+  color: var(--teal-300);
 }
 
 .ctaHeading {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
+  font-size: clamp(28px, 3.5vw, 40px);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--paper);
 }
 
 .ctaText {
-  font-size: 1.05rem;
-  max-width: 55ch;
-  margin: 0 auto 1.5rem;
-  opacity: 0.95;
+  color: var(--n-300);
+  font-size: 16px;
   line-height: 1.6;
+  max-width: 44ch;
 }
 
-.ctaButton {
-  display: inline-block;
-  padding: 0.75rem 2rem;
-  background: var(--secondary);
-  color: var(--gray-900);
-  font-weight: 700;
-  border-radius: 8px;
-  transition: background 0.2s, transform 0.2s;
+.ctaBtnRow {
+  margin-top: 10px;
 }
 
-.ctaButton:hover {
-  background: var(--secondary-light);
-  transform: translateY(-1px);
-}
-
+/* ---- Responsive ---- */
 @media (max-width: 768px) {
-  .headline {
-    font-size: 1.75rem;
-  }
-
   .serviceGrid {
     grid-template-columns: 1fr;
   }
-
-  .ctaHeading {
-    font-size: 1.4rem;
-  }
 }
 
-@media (max-width: 480px) {
-  .headline {
-    font-size: 1.5rem;
-  }
-}
-
-/* Compact intro for mobile landscape so all three above-fold sections fit */
-@media (orientation: landscape) and (max-height: 600px) {
+@media (max-width: 720px) {
   .intro {
-    padding: 0.75rem 1rem 0.5rem;
+    padding: 64px 0 56px;
   }
 
-  .headline {
-    font-size: 1.25rem;
-    margin-bottom: 0.4rem;
+  .services {
+    padding: 64px 0;
   }
 
-  .subheadline {
-    font-size: 0.875rem;
+  .ctaSection {
+    padding: 64px 0 80px;
+  }
+
+  .sectionHead {
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+
+  .lede {
+    font-size: 18px;
+  }
+
+  .blade {
+    width: 100%;
+    padding: 48px 176px 48px 24px;
+  }
+}
+
+/* On small phones the 60° cut leaves no room for copy — stack the
+   banner instead: photo band on top, ink panel below, no diagonal. */
+@media (max-width: 600px) {
+  .bladeBanner {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .bladeImage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .blade {
+    clip-path: none;
+    width: 100%;
+    padding: 32px 24px 40px;
   }
 }

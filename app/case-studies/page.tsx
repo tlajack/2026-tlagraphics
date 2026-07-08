@@ -23,18 +23,21 @@ export default function CaseStudiesPage() {
       <Breadcrumbs items={[{ label: "Case Studies", href: "/case-studies" }]} />
 
       <section className={styles.hero}>
-        <h1 className={styles.title}>Case Studies</h1>
-        <p className={styles.description}>
-          Real-world examples of how TLA Graphics delivers complete, system-driven
-          graphics programs across manufacturing, fleet, and facility environments.
-        </p>
+        <div className={styles.heroInner}>
+          <span className={styles.specLabel}>04 / Case Studies</span>
+          <h1 className={styles.title}>Case Studies</h1>
+          <p className={styles.description}>
+            Real-world examples of how TLA Graphics delivers complete, system-driven
+            graphics programs across manufacturing, fleet, and facility environments.
+          </p>
+        </div>
       </section>
 
       <section className={styles.list}>
         {caseStudies.map((cs) => (
           <article key={cs.slug} className={styles.card}>
             <div className={styles.cardContent}>
-              <p className={styles.industry}>{cs.industry}</p>
+              <span className={styles.industry}>{cs.industry}</span>
               <h2 className={styles.cardTitle}>{cs.title}</h2>
               <p className={styles.cardIntro}>{cs.intro}</p>
               <Link href={`/case-studies/${cs.slug}`} className={styles.readMore}>

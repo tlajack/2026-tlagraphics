@@ -34,10 +34,10 @@ export default function PortfolioCard({
         </div>
       </div>
       <div className={styles.content}>
-        <h3 className={styles.title}>{title}</h3>
         <p className={styles.meta}>
           {client} &middot; {productType}
         </p>
+        <h3 className={styles.title}>{title}</h3>
       </div>
     </Link>
   );

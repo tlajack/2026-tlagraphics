@@ -46,7 +46,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
       <article className={styles.article}>
         <header className={styles.header}>
-          <p className={styles.industry}>{cs.industry}</p>
+          <span className={styles.industry}>{cs.industry}</span>
           <h1 className={styles.title}>{cs.title}</h1>
           {cs.client !== "Confidential" && (
             <p className={styles.client}>Client: {cs.client}</p>
@@ -61,13 +61,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </article>
 
       <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>Work With Us</h2>
-        <p className={styles.ctaText}>
-          Ready to bring this kind of structure and consistency to your program?
-        </p>
-        <Link href="/contact" className={styles.ctaButton}>
-          Get in Touch
-        </Link>
+        <div className={styles.ctaInner}>
+          <h2 className={styles.ctaTitle}>Work With Us</h2>
+          <p className={styles.ctaText}>
+            Ready to bring this kind of structure and consistency to your program?
+          </p>
+          <Link href="/contact" className={styles.ctaButton}>
+            Get in Touch
+          </Link>
+        </div>
       </section>
     </>
   );

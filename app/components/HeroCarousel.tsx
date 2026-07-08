@@ -1,57 +1,97 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import styles from "./HeroCarousel.module.css";
 
 const slides = [
-  { src: "/images/homepage/LG-03.jpg", alt: "LG dimensional sign produced by TLA Graphics", label: "Dimensional Sign" },
-  { src: "/images/homepage/dosequis-04.jpg", alt: "Dos Equis backlit display by TLA Graphics", label: "Backlit Display" },
-  { src: "/images/homepage/nobleStratford.jpg", alt: "Noble Stratford backlit custom signage by TLA Graphics", label: "Backlit Custom Signage" },
-  { src: "/images/homepage/acrylicisplay-01.jpg", alt: "Custom acrylic display fabricated by TLA Graphics", label: "Custom Acrylic Display" },
-  { src: "/images/homepage/displayCase-01.jpg", alt: "Custom display case built by TLA Graphics", label: "Custom Display Case" },
-  { src: "/images/homepage/beerCart-01-sq.jpg", alt: "Custom vinyl wrap on beer cart by TLA Graphics", label: "Custom Vinyl Wrap" },
-  { src: "/images/homepage/DSC_7362.jpg", alt: "Vehicle vinyl wrap installed by TLA Graphics", label: "Vehicle Vinyl Wrap" },
-  { src: "/images/homepage/Nike-Yorkdale-IMG_7346-sq.jpg", alt: "Nike Yorkdale storefront window graphics by TLA Graphics", label: "Storefront Window Graphics" },
-  { src: "/images/homepage/CanadaGoose-01-1200x800-sq.jpg", alt: "Canada Goose merchandise display by TLA Graphics", label: "Custom Merchandise Display" },
-  { src: "/images/homepage/tla-presentation14-sq.jpg", alt: "Decorative frost vinyl panels by TLA Graphics", label: "Decorative Frost Vinyl" },
-  { src: "/images/homepage/IMG_6530-sq.jpg", alt: "Dental office reception logo by TLA Graphics", label: "Reception Logo" },
-  { src: "/images/homepage/DSC_4045.jpg", alt: "Vehicle vinyl wrap on trailer by TLA Graphics", label: "Vehicle Vinyl Wrap" },
+  {
+    src: "/images/homepage/IMG_7353-hd.jpg",
+    alt: "Nike Yorkdale storefront window graphics by TLA Graphics",
+    label: "Retail environments · Toronto",
+  },
+  {
+    src: "/images/homepage/wallgraphics.jpg",
+    alt: "Escalator wall graphic takeover installed by TLA Graphics",
+    label: "Wall graphics · Environment",
+  },
+  {
+    src: "/images/homepage/CanadaGoose-01-1200x800.jpg",
+    alt: "Canada Goose merchandise display by TLA Graphics",
+    label: "Custom merchandise display · Craft",
+  },
+  {
+    src: "/images/homepage/signage-2400x1600.jpg",
+    alt: "Custom signage fabricated and installed by TLA Graphics",
+    label: "Signage · Fabricated + installed",
+  },
 ];
 
 export default function HeroCarousel() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
     Autoplay({ delay: 6000, rootNode: (emblaRoot: HTMLElement) => emblaRoot.parentElement! }),
   ]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  const onSelect = useCallback(() => {
+    if (!emblaApi) return;
+    setSelectedIndex(emblaApi.selectedScrollSnap());
+  }, [emblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
+    emblaApi.on("select", onSelect);
     const reinit = () => setTimeout(() => emblaApi.reInit(), 300);
     window.addEventListener("orientationchange", reinit);
-    return () => window.removeEventListener("orientationchange", reinit);
-  }, [emblaApi]);
+    return () => {
+      emblaApi.off("select", onSelect);
+      window.removeEventListener("orientationchange", reinit);
+    };
+  }, [emblaApi, onSelect]);
 
   return (
-    <section className={styles.embla} ref={emblaRef} aria-label="Portfolio showcase carousel">
-      <div className={styles.container}>
-        {slides.map((slide, i) => (
-          <div key={slide.src} className={styles.slide}>
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              width={1200}
-              height={800}
-              className={styles.image}
-              priority={i === 0}
-              fetchPriority={i === 0 ? "high" : undefined}
-              quality={70}
-              sizes="100vw"
-            />
-            <div className={styles.label}>{slide.label}</div>
-          </div>
-        ))}
+    <section className={styles.hero} aria-label="Portfolio showcase carousel">
+      <div className={styles.embla} ref={emblaRef}>
+        <div className={styles.emblaContainer}>
+          {slides.map((slide, i) => (
+            <div key={slide.src} className={styles.slide}>
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                width={2400}
+                height={1600}
+                className={styles.image}
+                priority={i === 0}
+                fetchPriority={i === 0 ? "high" : undefined}
+                quality={70}
+                sizes="100vw"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.scrim} aria-hidden="true" />
+
+      <div className={`${styles.copy} container`}>
+        <span className={`${styles.specLabel} spec marker`}>
+          {slides[selectedIndex].label}
+        </span>
+        <h1 className={styles.headline}>
+          Your brand,
+          <br />
+          at building scale.
+        </h1>
+        <p className={styles.subline}>
+          Design, print, fabrication and certified installation — one team, one
+          tolerance.
+        </p>
+        <Link href="/portfolio" className="btn btnSignal">
+          See the work <span className={styles.arrow} aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

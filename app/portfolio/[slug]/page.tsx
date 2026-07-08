@@ -58,6 +58,7 @@ export default async function PortfolioProjectPage({ params }: PageProps) {
 
       <article className={styles.article}>
         <header className={styles.header}>
+          <span className={styles.specLabel}>03 / Portfolio</span>
           <h1 className={styles.title}>{project.title}</h1>
           <dl className={styles.meta}>
             <div className={styles.metaItem}>
@@ -134,13 +135,15 @@ export default async function PortfolioProjectPage({ params }: PageProps) {
       )}
 
       <section className={styles.ctaSection}>
-        <h2 className={styles.ctaTitle}>Start Your Project</h2>
-        <p className={styles.ctaText}>
-          Ready to create something like this for your brand?
-        </p>
-        <Link href="/contact" className={styles.ctaButton}>
-          Get in Touch
-        </Link>
+        <div className={styles.ctaInner}>
+          <h2 className={styles.ctaTitle}>Start Your Project</h2>
+          <p className={styles.ctaText}>
+            Ready to create something like this for your brand?
+          </p>
+          <Link href="/contact" className={styles.ctaButton}>
+            Get in Touch
+          </Link>
+        </div>
       </section>
     </>
   );
