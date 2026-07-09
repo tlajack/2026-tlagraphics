@@ -15,7 +15,8 @@
   --teal-500: #00a19b;
   --teal-700: #007571;
   --teal-900: #073b39;
-  --signal: #ffd400; /* one appearance per view */
+  --lucy: #ffd400; /* Lucy Yellow — sparingly but always present */
+  --signal: var(--lucy); /* legacy alias */
 
   /* colour — neutrals */
   --n-200: #e7e9e8;

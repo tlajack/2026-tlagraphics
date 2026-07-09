@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LUCY — origami dog face constructed on the TLA 60° lattice.
+     Three downward equilateral triangles (two ears, one face) with a
+     triangular nose cutout. In memory of Lucy, TLA's office dog. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768">
+  <path fill="#FFD400" fill-rule="nonzero" d="
+    M156 240 L612 240 L412 587 L356 587 Z
+    M156 240 L227 117 L298 240 Z
+    M470 240 L541 117 L612 240 Z
+    M264 330 L291 377 L318 330 Z
+    M450 330 L477 377 L504 330 Z
+    M330 440 L384 533 L438 440 Z"/>
+</svg>
