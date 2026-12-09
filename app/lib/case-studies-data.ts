@@ -22,7 +22,12 @@ export const caseStudies: CaseStudy[] = [
       "TLA Graphics developed a standardized graphics kit program tailored to their manufacturing process. Each machine is supplied with a complete, pre-packaged set of labels and graphics, organized for easy installation by the assembly team.",
       "The result is a streamlined production process, reduced installation errors, and consistent branding across all equipment.",
     ],
-    images: [],
+    images: [
+      {
+        src: "/images/case-studies/load-lifter/OEM-graphics.jpg",
+        alt: "Load Lifter rough terrain forklifts with mast branding and OEM safety labels by TLA Graphics",
+      },
+    ],
   },
   {
     slug: "univar-guelph",

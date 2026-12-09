@@ -49,6 +49,20 @@
   color: var(--gray-800);
 }
 
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+  max-width: 600px;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+}
+
 .ctaSection {
   text-align: center;
   padding: 3rem 1rem;

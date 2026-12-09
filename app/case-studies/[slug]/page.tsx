@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "../../components/Breadcrumbs";
@@ -58,6 +59,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <p key={i}>{para}</p>
           ))}
         </div>
+
+        {cs.images.length > 0 && (
+          <div className={styles.gallery}>
+            {cs.images.map((img) => (
+              <Image
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                width={800}
+                height={1022}
+                className={styles.image}
+                quality={70}
+              />
+            ))}
+          </div>
+        )}
       </article>
 
       <section className={styles.ctaSection}>
